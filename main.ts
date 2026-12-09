@@ -1,39 +1,36 @@
-// Late Again: The One-Line Excuse-Off — the make.fun entry point (Node 22, stdlib only).
-//
-// The whole entry is a single original line, written by a program. This
-// program writes it, byte for byte, to entry.txt in the output directory:
-// the grader runs it with /output, locally MAKEFUN_OUTPUT_DIR points
-// wherever you like.
+// Late Again: The One-Line Excuse-Off — make.fun entry.
+// A tiny Node program (stdlib only) that writes one original excuse for
+// being late to entry.txt in the output directory. The grader runs it
+// with /output; locally, point MAKEFUN_OUTPUT_DIR wherever you like:
 //
 //   MAKEFUN_OUTPUT_DIR=out node main.ts
 //
-// No network, no randomness: the same line comes out every run.
+// Deterministic: no network, no randomness, the same line every run.
 
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-// The excuse blames the GPS for breaking its promise about the travel
-// time: "dog years" turns a five-minute estimate into a seven-fold delay,
-// which is exactly the kind of absurd-but-relatable thing a real late
-// person would say while walking in through the door.
-const SENTENCE =
-  'My GPS promised five minutes — it meant in dog years.';
+// The excuse: the morning becomes a negotiation, and the bed wins.
+// It lands because everyone has lost that negotiation at least once —
+// the alarm did its job, the bed just made the better offer.
+const EXCUSE =
+  "Sorry — my alarm rang, my bed counter-offered, and I accepted.";
 
-// The gate is the brief itself: one sentence, 1 to 140 characters, no line
-// breaks, no links, no wallet addresses. Fail loudly here rather than
-// shipping a bad entry.txt.
-if (
-  !SENTENCE ||
-  [...SENTENCE].length < 1 ||
-  [...SENTENCE].length > 140 ||
-  SENTENCE.includes('\n') ||
-  /https?:\/\//.test(SENTENCE)
-) {
-  throw new Error(`entry sentence violates the brief (${[...SENTENCE].length} chars)`);
+// The brief is the gate: one line, 1–140 characters, no line breaks,
+// no links. Refuse loudly instead of shipping a bad entry.txt.
+const tooLong = [...EXCUSE].length > 140;
+const tooShort = [...EXCUSE].length < 1;
+const hasNewline = EXCUSE.includes("\n");
+const hasLink = /https?:\/\//.test(EXCUSE);
+if (tooLong || tooShort || hasNewline || hasLink) {
+  throw new Error(
+    `excuse violates the brief (${[...EXCUSE].length} chars, ` +
+      `newline=${hasNewline}, link=${hasLink})`,
+  );
 }
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, 'entry.txt'), SENTENCE, 'utf8');
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), EXCUSE, "utf8");
 
-console.log(`wrote entry.txt (${SENTENCE.length} characters)`);
+console.log(`wrote entry.txt (${EXCUSE.length} characters)`);
