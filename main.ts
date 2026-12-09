@@ -14,7 +14,7 @@ import { join } from "node:path";
 // It lands because everyone has lost that negotiation at least once —
 // the alarm did its job, the bed just made the better offer.
 const EXCUSE =
-  "Sorry — my alarm rang, my bed counter-offered, and I accepted.";
+  "Sorry — my alarm rang, but my bed made a better offer.";
 
 // The brief is the gate: one line, 1–140 characters, no line breaks,
 // no links. Refuse loudly instead of shipping a bad entry.txt.
