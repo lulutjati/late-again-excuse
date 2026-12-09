@@ -12,12 +12,12 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-// The stock "my train was delayed" excuse, twisted into a cascade: each
-// delay is caused by an earlier delay, and the chain never resolves —
-// funny on first read, and the kind of thing a real commuter could
-// actually say while walking in late.
+// The excuse flips cause and effect: the narrator did everything right
+// and still lost to a traffic jam that somehow got a head start. The
+// absurd image (a traffic jam "leaving early") lands on first read, and
+// it is the kind of thing a real late person would actually say.
 const SENTENCE =
-  'Sorry — my train was delayed by a previous train that was delayed by a train that is still, as far as I know, delayed.';
+  'Sorry — I left home early, but the traffic jam left even earlier.';
 
 // The gate is the brief itself: one sentence, 1 to 140 characters, no line
 // breaks, no links, no wallet addresses. Fail loudly here rather than
