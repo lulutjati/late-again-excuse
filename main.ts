@@ -17,7 +17,7 @@ import { join } from 'node:path';
 // absurd image (a traffic jam "leaving early") lands on first read, and
 // it is the kind of thing a real late person would actually say.
 const SENTENCE =
-  'Sorry — I left home early, but the traffic jam left even earlier.';
+  'Sorry — I left early, but the traffic jam left earlier.';
 
 // The gate is the brief itself: one sentence, 1 to 140 characters, no line
 // breaks, no links, no wallet addresses. Fail loudly here rather than
