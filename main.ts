@@ -12,12 +12,12 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-// The excuse blames the GPS for lying about the travel time: "dog years"
-// turns a five-minute estimate into a seven-fold delay, which is exactly
-// the kind of absurd-but-relatable thing a real late person would say
-// while walking in through the door.
+// The excuse blames the GPS for breaking its promise about the travel
+// time: "dog years" turns a five-minute estimate into a seven-fold delay,
+// which is exactly the kind of absurd-but-relatable thing a real late
+// person would say while walking in through the door.
 const SENTENCE =
-  'My GPS said five minutes — it meant in dog years.';
+  'My GPS promised five minutes — it meant in dog years.';
 
 // The gate is the brief itself: one sentence, 1 to 140 characters, no line
 // breaks, no links, no wallet addresses. Fail loudly here rather than
