@@ -15,7 +15,8 @@ import { join } from 'node:path';
 // The excuse flips cause and effect: the narrator did everything right
 // and still lost to a traffic jam that somehow got a head start. The
 // absurd image (a traffic jam "leaving early") lands on first read, and
-// it is the kind of thing a real late person would actually say.
+// it is the kind of thing a real late person would actually say while
+// walking in through the door.
 const SENTENCE =
   'Sorry — I left early, but the traffic jam left earlier.';
 
